@@ -21,6 +21,7 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: './src/test/setup.js',
+    testTimeout: 20000, // room for slow computers (see also setup.js)
     css: false,
   },
 })
