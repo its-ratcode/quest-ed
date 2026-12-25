@@ -107,9 +107,10 @@ export default function DashboardLayout() {
 
         <main id="main" className="main-inner" tabIndex={-1}>
           <ViewingAsBanner />
-          <NoticeBanner key={user.id} />
-          {/* Keyed by account, so nothing loaded for one account is shown to the next. */}
-          <CategoriesProvider key={user.id} enabled={user.role !== 'admin'}>
+          {/* Keyed by account, so nothing loaded for one account is shown to the next. The two
+              keys differ because these are neighbours. */}
+          <NoticeBanner key={`notices-${user.id}`} />
+          <CategoriesProvider key={`page-${user.id}`} enabled={user.role !== 'admin'}>
             {/* A page that crashes is replaced by a message; the menu still works, and
                 going to another page starts fresh. */}
             <ErrorBoundary key={pathname} inApp>

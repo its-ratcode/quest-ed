@@ -51,6 +51,14 @@ describe('app layout', () => {
     const allPages = screen.getByRole('navigation', { name: 'All pages' })
     expect(within(allPages).getByRole('link', { name: 'Overview' })).toBeInTheDocument()
   })
+
+  it('gives neighbouring parts different keys, so React never mixes them up', () => {
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => {})
+    renderLayout({ id: 7, role: 'child', display_name: 'Leo', avatar: '🦖' })
+    const messages = errors.mock.calls.map((args) => args.join(' '))
+    errors.mockRestore()
+    expect(messages.filter((m) => m.includes('same key'))).toEqual([])
+  })
 })
 
 describe('confirm dialog', () => {
